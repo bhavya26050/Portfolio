@@ -11,7 +11,7 @@ import { ExternalLink, Trophy, Calendar, TrendingUp, RefreshCw, Wifi, WifiOff } 
 const fallbackStats = {
   leetcode: {
     username: "bhavyaverma435",
-    totalSolved: 150, // Update with your actual current stats
+    totalSolved: 200, // Update with your actual current stats
     easy: 61,
     medium: 71,
     hard: 10,
@@ -23,10 +23,10 @@ const fallbackStats = {
   },
   geeksforgeeks: {
     username: "bhavyavea3hx",
-    problemsSolved: 300,
+    problemsSolved: 360,
     articles: 0,
     rank: 145,
-    score: 662,
+    score: 1200,
     streakDays: 17,
     badges: ["Problem Solver", "Consistent Coder", "Algorithm Expert"],
     url: "https://www.geeksforgeeks.org/user/bhavyavea3hx",
