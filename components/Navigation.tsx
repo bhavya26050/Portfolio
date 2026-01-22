@@ -25,7 +25,7 @@ export default function Navigation({ darkMode = true, toggleDarkMode }: Navigati
   ]
 
   return (
-    <nav className="fixed top-0 w-full z-50 bg-black/90 backdrop-blur-xl border-b border-blue-500/20">
+    <nav className={`fixed top-0 w-full z-50 ${darkMode ? 'bg-black/90' : 'bg-white/90'} backdrop-blur-xl border-b ${darkMode ? 'border-blue-500/20' : 'border-gray-200'} transition-colors duration-300`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           <motion.div
@@ -49,7 +49,7 @@ export default function Navigation({ darkMode = true, toggleDarkMode }: Navigati
                   className={`relative px-4 py-2 text-sm font-medium transition-colors group ${
                     pathname === item.href
                       ? "text-blue-400"
-                      : "text-gray-300 hover:text-blue-400"
+                      : darkMode ? "text-gray-300 hover:text-blue-400" : "text-gray-700 hover:text-blue-400"
                   }`}
                 >
                   {item.name}
@@ -71,7 +71,7 @@ export default function Navigation({ darkMode = true, toggleDarkMode }: Navigati
                 variant="ghost"
                 size="sm"
                 onClick={toggleDarkMode}
-                className="p-2 text-gray-300 hover:text-blue-400"
+                className={`p-2 ${darkMode ? 'text-gray-300 hover:text-blue-400' : 'text-gray-700 hover:text-blue-400'}`}
               >
                 {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
               </Button>
@@ -79,7 +79,7 @@ export default function Navigation({ darkMode = true, toggleDarkMode }: Navigati
             <Button
               variant="ghost"
               size="sm"
-              className="md:hidden p-2 text-gray-300 hover:text-blue-400"
+              className={`md:hidden p-2 ${darkMode ? 'text-gray-300 hover:text-blue-400' : 'text-gray-700 hover:text-blue-400'}`}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -94,7 +94,7 @@ export default function Navigation({ darkMode = true, toggleDarkMode }: Navigati
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}
           exit={{ opacity: 0, height: 0 }}
-          className="md:hidden bg-black/95 border-t border-blue-500/20"
+          className={`md:hidden ${darkMode ? 'bg-black/95' : 'bg-white/95'} border-t ${darkMode ? 'border-blue-500/20' : 'border-gray-200'}`}
         >
           <div className="px-2 pt-2 pb-3 space-y-1">
             {navItems.map((item) => (
@@ -104,7 +104,7 @@ export default function Navigation({ darkMode = true, toggleDarkMode }: Navigati
                 className={`block px-3 py-2 rounded-md text-base font-medium transition-colors ${
                   pathname === item.href
                     ? "text-blue-400 bg-blue-500/10"
-                    : "text-gray-300 hover:text-blue-400 hover:bg-blue-500/10"
+                    : darkMode ? "text-gray-300 hover:text-blue-400 hover:bg-blue-500/10" : "text-gray-700 hover:text-blue-400 hover:bg-blue-500/10"
                 }`}
                 onClick={() => setMobileMenuOpen(false)}
               >

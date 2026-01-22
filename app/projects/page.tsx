@@ -8,6 +8,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import Link from "next/link"
+import { ModernCard } from "@/components/ModernCard"
+import { MagneticButton } from "@/components/MagneticButton"
+import { ParticleBackground } from "@/components/ParticleBackground"
 
 export default function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState("all")
@@ -237,6 +240,8 @@ export default function ProjectsPage() {
 
   return (
     <div className="min-h-screen bg-black text-white">
+      <ParticleBackground />
+      
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 bg-black/90 backdrop-blur-xl border-b border-blue-500/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -338,7 +343,7 @@ export default function ProjectsPage() {
 
               <div className="flex flex-wrap gap-2">
                 {categories.map((category) => (
-                  <Button
+                  <MagneticButton
                     key={category.id}
                     variant={selectedCategory === category.id ? "default" : "outline"}
                     size="sm"
@@ -350,7 +355,7 @@ export default function ProjectsPage() {
                     }`}
                   >
                     {category.label} ({category.count})
-                  </Button>
+                  </MagneticButton>
                 ))}
               </div>
             </div>
@@ -507,22 +512,22 @@ export default function ProjectsPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <Link href="/contact">
-                <Button
+                <MagneticButton
                   size="lg"
                   className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-4 text-lg font-semibold rounded-xl shadow-2xl shadow-blue-500/25"
                 >
                   Start a Project
                   <TrendingUp className="w-5 h-5 ml-3" />
-                </Button>
+                </MagneticButton>
               </Link>
               <Link href="/about">
-                <Button
+                <MagneticButton
                   size="lg"
                   variant="outline"
                   className="border-2 border-blue-500/50 text-blue-400 hover:bg-blue-500/10 hover:border-blue-400 px-8 py-4 text-lg font-semibold rounded-xl backdrop-blur-sm"
                 >
                   Learn More About Me
-                </Button>
+                </MagneticButton>
               </Link>
             </div>
           </motion.div>
