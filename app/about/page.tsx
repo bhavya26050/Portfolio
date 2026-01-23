@@ -8,12 +8,18 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
 import Link from "next/link"
+import Navigation from "@/components/Navigation"
 
 export default function AboutPage() {
   const [activeTab, setActiveTab] = useState("journey")
+  const [darkMode, setDarkMode] = useState(true)
   const containerRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: containerRef })
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"])
+
+  const toggleDarkMode = () => {
+    setDarkMode(!darkMode)
+  }
 
   const skills = {
     "Programming Languages": [
@@ -53,7 +59,7 @@ export default function AboutPage() {
       prize: "₹1,10,000",
       date: "2025",
       icon: <Star className="w-6 h-6" />,
-      color: "from-blue-400 to-blue-600",
+      color: "from-cyan-400 to-blue-600",
     },
     {
       title: "Research Publication",
@@ -61,7 +67,7 @@ export default function AboutPage() {
       prize: "International Recognition",
       date: "2025",
       icon: <BookOpen className="w-6 h-6" />,
-      color: "from-blue-500 to-blue-700",
+      color: "from-blue-500 to-purple-700",
     },
     {
       title: "Industry Impact",
@@ -69,7 +75,7 @@ export default function AboutPage() {
       prize: "Real-world Adoption",
       date: "2024-2025",
       icon: <Users className="w-6 h-6" />,
-      color: "from-blue-400 to-blue-600",
+      color: "from-cyan-400 to-blue-600",
     },
     {
       title: "Technical Excellence",
@@ -77,7 +83,7 @@ export default function AboutPage() {
       prize: "Performance Milestone",
       date: "2024",
       icon: <Target className="w-6 h-6" />,
-      color: "from-blue-500 to-blue-700",
+      color: "from-blue-500 to-purple-700",
     },
   ]
 
@@ -132,46 +138,13 @@ export default function AboutPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white" ref={containerRef}>
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 bg-black/90 backdrop-blur-xl border-b border-blue-500/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20">
-            <Link
-              href="/"
-              className="font-bold text-2xl bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent"
-            >
-              BV
-            </Link>
-            <div className="hidden md:flex space-x-8">
-              {[
-                { name: "Home", href: "/" },
-                { name: "About", href: "/about" },
-                { name: "Projects", href: "/projects" },
-                { name: "Research", href: "/research" },
-                { name: "Contact", href: "/contact" },
-              ].map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className={`px-4 py-2 text-sm font-medium transition-colors ${
-                    item.href === "/about"
-                      ? "text-blue-400 bg-blue-500/10 rounded-md"
-                      : "text-gray-300 hover:text-blue-400"
-                  }`}
-                >
-                  {item.name}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </nav>
-
+    <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black text-white" ref={containerRef}>
+      {/* Navigation - CONSISTENT WITH PROJECTS/RESEARCH */}
+      <Navigation darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
       {/* Hero Section */}
       <section className="pt-32 pb-20 relative overflow-hidden">
         <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-900/10 via-black to-blue-900/5"></div>
+          <div className=""></div>
           {/* 3D Geometric Elements */}
           {[...Array(12)].map((_, i) => (
             <motion.div
@@ -226,10 +199,16 @@ export default function AboutPage() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.1 * index, duration: 0.5 }}
-                className="p-6 bg-gradient-to-br from-gray-900/50 via-black to-gray-900/30 rounded-2xl border border-blue-500/20 backdrop-blur-xl"
+                whileHover={{ scale: 1.05, y: -5 }}
+                className="p-6 bg-gradient-to-br from-gray-900/50 via-black to-gray-900/30 hover:from-blue-900/40 hover:via-blue-800/30 hover:to-purple-900/40 rounded-2xl border border-blue-500/20 hover:border-blue-400/50 backdrop-blur-xl transition-all duration-500 group"
               >
-                <div className="text-sm text-blue-400 font-medium mb-2">{key}</div>
-                <div className="text-white font-semibold">{value}</div>
+                <div className="text-sm text-blue-400 group-hover:text-blue-300 font-medium mb-2">{key}</div>
+                <div className="text-white font-semibold drop-shadow-[0_0_10px_rgba(59,130,246,0.3)]">{value}</div>
+                
+                {/* Add glowing effect on hover */}
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+                  <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 via-purple-500/10 to-transparent rounded-2xl blur-xl" />
+                </div>
               </motion.div>
             ))}
           </motion.div>
@@ -441,7 +420,7 @@ export default function AboutPage() {
 
       {/* Philosophy Section */}
       <section className="py-20 relative">
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-950/10 via-black to-blue-950/10"></div>
+        <div className=""></div>
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div

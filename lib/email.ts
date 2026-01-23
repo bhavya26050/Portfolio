@@ -216,28 +216,42 @@ export async function testEmailConfiguration() {
   }
 }
 
-// Save contact message to MongoDB
+// Save contact message to MongoDB with optimized connection
 export async function saveContactMessage(data: ContactEmailData) {
-  try {
-    const db = await getDatabase()
-    
-    const contactData = {
-      ...data,
-      createdAt: new Date(),
-      status: "unread", // You can use this to track read/unread messages
-      ip: null, // You can add IP tracking if needed
-    }
+  const timeoutPromise = new Promise((_, reject) => {
+    setTimeout(() => reject(new Error('Database operation timeout')), 7000)
+  })
 
-    const result = await db.collection("contacts").insertOne(contactData)
-    
-    console.log("✅ Contact message saved to database:", result.insertedId)
-    return { 
-      success: true, 
-      id: result.insertedId,
-      message: "Contact message saved successfully" 
-    }
+  try {
+    const dbPromise = (async () => {
+      const db = await getDatabase()
+      
+      const contactData = {
+        ...data,
+        createdAt: new Date(),
+        status: "unread",
+        ip: null,
+      }
+
+      const result = await db.collection("contacts").insertOne(contactData)
+      
+      console.log("✅ Contact message saved:", result.insertedId)
+      return { 
+        success: true, 
+        id: result.insertedId.toString(),
+        message: "Contact message saved successfully" 
+      }
+    })()
+
+    return await Promise.race([dbPromise, timeoutPromise]) as any
   } catch (error) {
     console.error("❌ Error saving contact message:", error)
+    
+    // Return a more informative error
+    if (error instanceof Error && error.message.includes('timeout')) {
+      throw new Error('Database connection timeout - please try again')
+    }
+    
     throw error
   }
 }

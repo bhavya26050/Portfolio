@@ -55,8 +55,59 @@
   }
   body {
     @apply bg-background text-foreground;
-    background: #000000;
+    /* VIBRANT gradient background instead of solid black */
+    background: linear-gradient(
+      135deg,
+      #000000 0%,
+      #0a0a1a 25%,
+      #050510 50%,
+      #0d0a15 75%,
+      #000000 100%
+    );
+    background-attachment: fixed;
     color: #ffffff;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Add animated gradient overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        circle at 20% 20%,
+        rgba(6, 182, 212, 0.15) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        circle at 80% 80%,
+        rgba(168, 85, 247, 0.15) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        circle at 50% 50%,
+        rgba(236, 72, 153, 0.1) 0%,
+        transparent 50%
+      );
+    pointer-events: none;
+    z-index: 0;
+    animation: gradientShift 20s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.1);
+    }
   }
 }
 
@@ -64,33 +115,36 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Custom scrollbar */
+/* Custom scrollbar with gradient */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 10px;
 }
 
 ::-webkit-scrollbar-track {
   @apply bg-gray-900;
+  background: linear-gradient(180deg, #0a0a1a 0%, #000000 100%);
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-blue-600 rounded-full;
+  background: linear-gradient(180deg, #06b6d4 0%, #8b5cf6 50%, #ec4899 100%);
+  border-radius: 10px;
+  border: 2px solid #0a0a1a;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-blue-500;
+  background: linear-gradient(180deg, #22d3ee 0%, #a78bfa 50%, #f472b6 100%);
 }
 
-/* Gradient text selection */
+/* Vibrant gradient text selection */
 ::selection {
-  background: rgba(59, 130, 246, 0.3);
+  background: linear-gradient(90deg, rgba(6, 182, 212, 0.4), rgba(168, 85, 247, 0.4));
   color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
 }
 
 /* Custom animations */
 @keyframes float {
-  0%,
-  100% {
+  0%, 100% {
     transform: translateY(0px);
   }
   50% {
@@ -98,69 +152,64 @@ html {
   }
 }
 
-.animate-float {
-  animation: float 3s ease-in-out infinite;
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.5),
+                0 0 40px rgba(168, 85, 247, 0.3),
+                0 0 60px rgba(236, 72, 153, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(6, 182, 212, 0.8),
+                0 0 60px rgba(168, 85, 247, 0.5),
+                0 0 90px rgba(236, 72, 153, 0.3);
+  }
 }
 
-/* Gradient borders */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Utility classes for vibrant effects */
 .gradient-border {
   position: relative;
-  background: linear-gradient(90deg, #1e40af, #3b82f6, #60a5fa);
-  border-radius: 0.5rem;
-  padding: 1px;
+  background: linear-gradient(135deg, #06b6d4, #8b5cf6, #ec4899);
+  border-radius: 1rem;
+  padding: 2px;
 }
 
 .gradient-border::before {
   content: "";
   position: absolute;
-  inset: 1px;
-  background: #000000;
+  inset: 0;
   border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, #06b6d4, #8b5cf6, #ec4899);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: glow 3s ease-in-out infinite;
 }
 
-/* Glass morphism effect */
-.glass {
-  background: rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(59, 130, 246, 0.2);
+.text-glow {
+  text-shadow: 0 0 10px currentColor,
+               0 0 20px currentColor,
+               0 0 30px currentColor;
 }
 
-/* Improved focus states */
-.focus-visible:focus {
-  outline: 2px solid #3b82f6;
-  outline-offset: 2px;
-}
-
-/* Better button hover effects */
-.btn-hover {
-  transition: all 0.3s ease;
-  transform: translateY(0);
-}
-
-.btn-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
-}
-
-/* Text gradient utilities */
-.text-gradient {
-  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Loading animation */
-@keyframes pulse-blue {
-  0%,
-  100% {
-    opacity: 0.4;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-.animate-pulse-blue {
-  animation: pulse-blue 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+.box-glow {
+  animation: glow 3s ease-in-out infinite;
 }

@@ -196,10 +196,10 @@ export default function ContactPage() {
                           <Badge
                             key={type}
                             variant={selectedProjectType === type ? "default" : "outline"}
-                            className={`cursor-pointer transition-all ${
+                            className={`cursor-pointer transition-all duration-300 ${
                               selectedProjectType === type
-                                ? "bg-blue-600 text-white border-blue-600"
-                                : "border-gray-600 text-gray-300 hover:border-blue-500"
+                                ? "bg-gradient-to-r from-blue-600 to-purple-600 text-white border-transparent shadow-lg shadow-blue-500/50"
+                                : "border-gray-600 text-gray-300 hover:border-blue-400 hover:bg-blue-500/20 hover:text-white"
                             }`}
                             onClick={() => setSelectedProjectType(selectedProjectType === type ? "" : type)}
                           >
@@ -231,7 +231,7 @@ export default function ContactPage() {
                     <Button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-50"
+                      className="w-full bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 hover:from-blue-500 hover:via-purple-500 hover:to-blue-500 disabled:opacity-50 shadow-lg hover:shadow-xl hover:shadow-blue-500/50 transition-all duration-500"
                     >
                       {isSubmitting ? (
                         <>
