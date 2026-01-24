@@ -1905,7 +1905,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <p className="text-gray-500 text-sm">
-              © 2024 Bhavya Jain. Crafted with passion and precision.
+              © 2024 Bhavya Verma. Crafted with passion and precision.
             </p>
             <div className="flex gap-6">
               <a
