@@ -1370,7 +1370,7 @@ function LearningProgressGraph() {
                       className="w-4 h-4 rounded-full"
                       style={{
                         backgroundColor: tech.color,
-                        boxShadow: `0 0 10px ${tech.glowColor}`,
+                        boxShadow: `0 0 10px ${tech.glow}`,
                       }}
                     />
                     <span className="text-sm font-semibold text-gray-300">
@@ -1560,15 +1560,26 @@ export default function HomePage() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left side - 3D Animated F1 Racing */}
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
+              initial={{ opacity: 0, scale: 0.8, x: -100 }}
+              animate={{ opacity: 1, scale: 1, x: 0 }}
+              transition={{ duration: 1, delay: 0.2 }}
+              className="hidden lg:block relative h-[600px]"
+            >
+              <AnimatedF1Racing />
+            </motion.div>
+
+            {/* Right side - Content */}
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
             >
               <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
+                transition={{ duration: 0.6, delay: 0.5 }}
               >
                 <Badge className="mb-6 px-4 py-2 bg-gradient-to-r from-blue-500/20 to-purple-500/20 border-blue-500/50 text-blue-300 text-sm font-bold backdrop-blur-sm">
                   <Sparkles className="w-4 h-4 mr-2 inline" />
@@ -1581,7 +1592,7 @@ export default function HomePage() {
                   className="block bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.4 }}
+                  transition={{ duration: 0.8, delay: 0.6 }}
                 >
                   Bhavya Verma
                 </motion.span>
@@ -1591,7 +1602,7 @@ export default function HomePage() {
                 className="text-2xl md:text-3xl text-gray-400 mb-4 font-light"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.5 }}
+                transition={{ duration: 0.8, delay: 0.7 }}
               >
                 Full-Stack Developer
               </motion.p>
@@ -1600,7 +1611,7 @@ export default function HomePage() {
                 className="text-xl text-gray-500 mb-8 leading-relaxed max-w-xl"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.6 }}
+                transition={{ duration: 0.8, delay: 0.8 }}
               >
                 Building elegant solutions with modern technologies. Specialized in React, Next.js, and AI-powered applications.
               </motion.p>
@@ -1609,7 +1620,7 @@ export default function HomePage() {
                 className="flex flex-wrap gap-4"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.7 }}
+                transition={{ duration: 0.8, delay: 0.9 }}
               >
                 <MagneticButton>
                   <Button
@@ -1650,7 +1661,7 @@ export default function HomePage() {
                 className="flex gap-6 mt-10"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ duration: 0.8, delay: 0.8 }}
+                transition={{ duration: 0.8, delay: 1 }}
               >
                 <motion.a
                   href="https://github.com/bhavya26050"
@@ -1681,15 +1692,6 @@ export default function HomePage() {
                   <Mail className="w-7 h-7" />
                 </motion.a>
               </motion.div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, delay: 0.5 }}
-              className="relative"
-            >
-              <Hero3D />
             </motion.div>
           </div>
         </div>
@@ -1726,11 +1728,11 @@ export default function HomePage() {
             </p>
           </motion.div>
 
-          <BentoGrid className="max-w-6xl  mx-auto">
+          <BentoGrid className="max-w-6xl mx-auto auto-rows-[280px]">
             {achievements.map((achievement, index) => (
               <BentoCard
                 key={index}
-                colSpan={index < 2 ? 2 : 2}
+                colSpan={2}
                 rowSpan={1}
               >
                 <motion.div
@@ -1738,22 +1740,24 @@ export default function HomePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="h-full flex flex-col"
+                  className="h-full flex flex-col justify-between p-2"
                 >
-                  <div className={`inline-flex p-4 rounded-2xl bg-gradient-to-br ${achievement.color} bg-opacity-20 mb-4 w-fit`}>
-                    {achievement.icon}
+                  <div>
+                    <div className={`inline-flex p-5 rounded-2xl bg-gradient-to-br ${achievement.color} bg-opacity-20 mb-6 w-fit`}>
+                      {achievement.icon}
+                    </div>
+                    <h3 className="text-2xl font-bold text-white mb-4">
+                      {achievement.title}
+                    </h3>
+                    <p className="text-gray-300 text-base leading-relaxed mb-6">
+                      {achievement.description}
+                    </p>
                   </div>
-                  <h3 className="text-2xl font-bold text-white mb-3">
-                    {achievement.title}
-                  </h3>
-                  <p className="text-gray-300 mb-4 flex-grow leading-relaxed">
-                    {achievement.description}
-                  </p>
-                  <div className="flex items-center justify-between mt-auto">
-                    <Badge className={`bg-gradient-to-r ${achievement.color} text-white border-0 px-3 py-1`}>
+                  <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-700/30">
+                    <Badge className={`bg-gradient-to-r ${achievement.color} text-white border-0 px-4 py-2 text-sm font-semibold`}>
                       {achievement.prize}
                     </Badge>
-                    <span className="text-cyan-400 font-semibold text-sm">{achievement.date}</span>
+                    <span className="text-cyan-400 font-bold text-base">{achievement.date}</span>
                   </div>
                 </motion.div>
               </BentoCard>
@@ -1930,6 +1934,570 @@ export default function HomePage() {
           </div>
         </div>
       </footer>
+    </div>
+  )
+}
+
+// Animated 3D Orb Component for Hero Section
+function Animated3DOrb() {
+  return (
+    <div className="relative w-full h-full flex items-center justify-center">
+      {/* Main central orb */}
+      <motion.div
+        className="relative w-64 h-64"
+        animate={{
+          rotateX: [0, 360],
+          rotateY: [0, 360],
+        }}
+        transition={{
+          duration: 20,
+          repeat: Infinity,
+          ease: "linear",
+        }}
+        style={{ transformStyle: "preserve-3d" }}
+      >
+        {/* Core sphere */}
+        <motion.div
+          className="absolute inset-0 rounded-full"
+          style={{
+            background: "radial-gradient(ellipse at center, rgba(30, 30, 30, 0.8) 0%, rgba(20, 20, 20, 0.6) 50%, transparent 70%)",
+            boxShadow: "inset 0 0 100px rgba(0, 0, 0, 0.8)",
+          }}
+          animate={{
+            scale: [1, 1.1, 1],
+          }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+
+        {/* Orbiting rings */}
+        {[0, 60, 120].map((rotation, index) => (
+          <motion.div
+            key={index}
+            className="absolute inset-0"
+            style={{
+              transformStyle: "preserve-3d",
+            }}
+            animate={{
+              rotateZ: rotation,
+              rotateX: [0, 360],
+            }}
+            transition={{
+              rotateX: {
+                duration: 8 + index * 2,
+                repeat: Infinity,
+                ease: "linear",
+              },
+            }}
+          >
+            <div
+              className="absolute inset-0 rounded-full border-2 opacity-40"
+              style={{
+                borderColor: index === 0 ? "rgba(6, 182, 212, 0.6)" : index === 1 ? "rgba(139, 92, 246, 0.6)" : "rgba(236, 72, 153, 0.6)",
+                transform: `rotateY(${index * 60}deg)`,
+              }}
+            />
+          </motion.div>
+        ))}
+
+        {/* Floating particles */}
+        {[...Array(8)].map((_, i) => {
+          const angle = (i / 8) * Math.PI * 2
+          const radius = 140
+          return (
+            <motion.div
+              key={i}
+              className="absolute w-3 h-3 rounded-full"
+              style={{
+                left: "50%",
+                top: "50%",
+                background: i % 3 === 0 ? "rgba(6, 182, 212, 0.8)" : i % 3 === 1 ? "rgba(139, 92, 246, 0.8)" : "rgba(236, 72, 153, 0.8)",
+                boxShadow: `0 0 20px ${i % 3 === 0 ? "rgba(6, 182, 212, 0.8)" : i % 3 === 1 ? "rgba(139, 92, 246, 0.8)" : "rgba(236, 72, 153, 0.8)"}`,
+              }}
+              animate={{
+                x: [
+                  Math.cos(angle) * radius,
+                  Math.cos(angle + Math.PI) * radius,
+                  Math.cos(angle) * radius,
+                ],
+                y: [
+                  Math.sin(angle) * radius,
+                  Math.sin(angle + Math.PI) * radius,
+                  Math.sin(angle) * radius,
+                ],
+                scale: [1, 1.5, 1],
+                opacity: [0.5, 1, 0.5],
+              }}
+              transition={{
+                duration: 6,
+                repeat: Infinity,
+                delay: i * 0.2,
+                ease: "easeInOut",
+              }}
+            />
+          )
+        })}
+
+        {/* Pulsing glow effect */}
+        <motion.div
+          className="absolute inset-[-50%] rounded-full blur-3xl"
+          style={{
+            background: "radial-gradient(circle, rgba(6, 182, 212, 0.3) 0%, rgba(139, 92, 246, 0.2) 50%, transparent 70%)",
+          }}
+          animate={{
+            scale: [1, 1.3, 1],
+            opacity: [0.3, 0.6, 0.3],
+          }}
+          transition={{
+            duration: 3,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+
+        {/* Energy waves */}
+        {[...Array(3)].map((_, i) => (
+          <motion.div
+            key={`wave-${i}`}
+            className="absolute inset-0 rounded-full border-2 border-cyan-400/20"
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{
+              scale: [0.8, 2, 2.5],
+              opacity: [0, 0.5, 0],
+            }}
+            transition={{
+              duration: 3,
+              repeat: Infinity,
+              delay: i * 1,
+              ease: "easeOut",
+            }}
+          />
+        ))}
+      </motion.div>
+
+      {/* Holographic grid background */}
+      <div className="absolute inset-0 opacity-20 pointer-events-none">
+        <div
+          className="w-full h-full"
+          style={{
+            backgroundImage: `
+              linear-gradient(rgba(6, 182, 212, 0.5) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(6, 182, 212, 0.5) 1px, transparent 1px)
+            `,
+            backgroundSize: "40px 40px",
+            transform: "perspective(800px) rotateX(60deg)",
+          }}
+        />
+      </div>
+    </div>
+  )
+}
+
+// Animated F1 Car Racing Component for Hero Section
+function AnimatedF1Racing() {
+  return (
+    <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
+      {/* Racing Environment Background */}
+      <div className="absolute inset-0">
+        {/* Track surface with gradient */}
+        <div className="absolute inset-0 bg-gradient-to-b from-gray-950 via-gray-900 to-black">
+          {/* Grid pattern for racing track feel */}
+          <div 
+            className="absolute inset-0 opacity-10"
+            style={{
+              backgroundImage: `
+                repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(239, 68, 68, 0.1) 40px, rgba(239, 68, 68, 0.1) 41px),
+                repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(239, 68, 68, 0.1) 40px, rgba(239, 68, 68, 0.1) 41px)
+              `
+            }}
+          />
+        </div>
+
+        {/* Animated speed lines */}
+        {[...Array(25)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute h-[2px] bg-gradient-to-r from-transparent via-red-500/40 to-transparent"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              width: `${100 + Math.random() * 200}px`,
+            }}
+            animate={{
+              x: [-1000, 1000],
+              opacity: [0, 1, 0],
+            }}
+            transition={{
+              duration: 1.5 + Math.random() * 1.5,
+              repeat: Infinity,
+              delay: Math.random() * 2,
+              ease: "linear",
+            }}
+          />
+        ))}
+
+        {/* Glowing orbs for depth */}
+        <motion.div
+          className="absolute w-96 h-96 rounded-full blur-3xl opacity-20"
+          style={{
+            background: "radial-gradient(circle, rgba(239, 68, 68, 0.4) 0%, transparent 70%)",
+            left: "10%",
+            top: "20%",
+          }}
+          animate={{
+            scale: [1, 1.2, 1],
+            opacity: [0.2, 0.3, 0.2],
+          }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+          }}
+        />
+        <motion.div
+          className="absolute w-96 h-96 rounded-full blur-3xl opacity-20"
+          style={{
+            background: "radial-gradient(circle, rgba(239, 68, 68, 0.3) 0%, transparent 70%)",
+            right: "10%",
+            bottom: "20%",
+          }}
+          animate={{
+            scale: [1, 1.3, 1],
+            opacity: [0.15, 0.25, 0.15],
+          }}
+          transition={{
+            duration: 5,
+            repeat: Infinity,
+          }}
+        />
+      </div>
+
+      {/* Main F1 Car with Animation */}
+      <motion.div
+        className="relative z-20"
+        initial={{ x: -200, opacity: 0 }}
+        animate={{
+          x: 0,
+          opacity: 1,
+          y: [0, -10, 0],
+        }}
+        transition={{
+          x: { duration: 1, ease: "easeOut" },
+          opacity: { duration: 1 },
+          y: {
+            duration: 2.5,
+            repeat: Infinity,
+            ease: "easeInOut",
+          },
+        }}
+        whileHover={{
+          scale: 1.05,
+          transition: { duration: 0.3 },
+        }}
+      >
+        {/* Car Shadow */}
+        <motion.div
+          className="absolute -bottom-16 left-1/2 -translate-x-1/2 w-[500px] h-[100px] bg-black/50 rounded-full blur-3xl"
+          animate={{
+            scale: [1, 1.1, 1],
+            opacity: [0.5, 0.7, 0.5],
+          }}
+          transition={{
+            duration: 2.5,
+            repeat: Infinity,
+          }}
+        />
+
+        {/* Engine glow effect */}
+        <motion.div
+          className="absolute -left-8 top-1/2 -translate-y-1/2 w-32 h-32 rounded-full blur-2xl"
+          style={{
+            background: "radial-gradient(circle, rgba(255, 107, 0, 0.6) 0%, transparent 70%)",
+          }}
+          animate={{
+            opacity: [0.4, 0.8, 0.4],
+            scale: [1, 1.3, 1],
+          }}
+          transition={{
+            duration: 0.8,
+            repeat: Infinity,
+          }}
+        />
+
+        {/* Speed particles from exhaust */}
+        <div className="absolute left-0 top-1/2 -translate-y-1/2">
+          {[...Array(12)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute w-3 h-3 rounded-full"
+              style={{
+                background: "radial-gradient(circle, rgba(255, 107, 0, 0.8) 0%, transparent 70%)",
+              }}
+              animate={{
+                x: [-30, -120],
+                y: [(Math.random() - 0.5) * 40, (Math.random() - 0.5) * 80],
+                opacity: [1, 0],
+                scale: [1, 0.3],
+              }}
+              transition={{
+                duration: 1,
+                repeat: Infinity,
+                delay: i * 0.08,
+                ease: "easeOut",
+              }}
+            />
+          ))}
+        </div>
+
+        {/* F1 Car Component */}
+        <F1Car />
+
+        {/* Motion blur effect when hovering */}
+        <motion.div
+          className="absolute inset-0 pointer-events-none"
+          initial={{ opacity: 0 }}
+          whileHover={{ opacity: 1 }}
+        >
+          {[...Array(3)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute inset-0"
+              style={{ filter: `blur(${(i + 1) * 2}px)` }}
+              animate={{
+                x: [0, -10, 0],
+                opacity: [0, 0.3, 0],
+              }}
+              transition={{
+                duration: 0.5,
+                repeat: Infinity,
+                delay: i * 0.1,
+              }}
+            >
+              <F1Car />
+            </motion.div>
+          ))}
+        </motion.div>
+      </motion.div>
+
+      {/* Racing HUD - Top Right */}
+      <div className="absolute top-8 right-8 space-y-3 z-30">
+        {/* Speed Display */}
+        <motion.div
+          className="bg-black/90 backdrop-blur-xl px-6 py-4 rounded-2xl border-2 border-red-500/60 shadow-2xl"
+          initial={{ x: 100, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ delay: 0.5, duration: 0.8 }}
+        >
+          <div className="text-xs text-red-400 font-bold mb-1 tracking-wider">SPEED</div>
+          <motion.div
+            className="text-4xl font-black text-white tracking-wider font-mono"
+            animate={{ 
+              textShadow: [
+                "0 0 10px rgba(239, 68, 68, 0.5)",
+                "0 0 20px rgba(239, 68, 68, 1)",
+                "0 0 10px rgba(239, 68, 68, 0.5)",
+              ]
+            }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+          >
+            <span className="text-red-500">372</span>
+            <span className="text-sm ml-1 text-red-400">KM/H</span>
+          </motion.div>
+        </motion.div>
+
+        {/* Race Status */}
+        <motion.div
+          className="bg-black/90 backdrop-blur-xl px-4 py-3 rounded-xl border border-green-500/40 space-y-2"
+          initial={{ x: 100, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ delay: 0.7, duration: 0.8 }}
+        >
+          <div className="flex items-center gap-2">
+            <motion.div
+              className="w-3 h-3 rounded-full bg-green-500"
+              animate={{
+                boxShadow: [
+                  "0 0 8px rgba(34, 197, 94, 0.5)",
+                  "0 0 20px rgba(34, 197, 94, 1)",
+                  "0 0 8px rgba(34, 197, 94, 0.5)",
+                ],
+              }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+            />
+            <span className="text-xs text-white font-bold tracking-wide">RACE MODE</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="w-3 h-3 rounded-full bg-red-500" />
+            <span className="text-xs text-gray-300">SOFT COMPOUND</span>
+          </div>
+        </motion.div>
+
+        {/* Lap Time */}
+        <motion.div
+          className="bg-black/90 backdrop-blur-xl px-4 py-2 rounded-xl border border-cyan-500/30"
+          initial={{ x: 100, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ delay: 0.9, duration: 0.8 }}
+        >
+          <div className="text-[10px] text-cyan-400 font-bold tracking-widest">BEST LAP</div>
+          <motion.div
+            className="text-xl font-black text-white font-mono"
+            animate={{ scale: [1, 1.05, 1] }}
+            transition={{ duration: 2, repeat: Infinity }}
+          >
+            1:18.456
+          </motion.div>
+        </motion.div>
+      </div>
+
+      {/* Team Branding - Top Left */}
+      <motion.div
+        className="absolute top-8 left-8 z-30"
+        initial={{ x: -100, opacity: 0 }}
+        animate={{ x: 0, opacity: 1 }}
+        transition={{ delay: 0.3, duration: 0.8 }}
+      >
+        <div className="bg-black/90 backdrop-blur-xl px-6 py-3 rounded-2xl border-2 border-red-500/60 shadow-2xl">
+          <div className="text-2xl font-black text-white tracking-tight">F1 RACING</div>
+          <div className="text-xs text-red-400 font-bold tracking-widest">PORTFOLIO EDITION</div>
+        </div>
+      </motion.div>
+
+      {/* Checkered flag pattern - Bottom */}
+      <div className="absolute bottom-0 left-0 right-0 h-20 opacity-5 pointer-events-none">
+        <div
+          className="w-full h-full"
+          style={{
+            backgroundImage: `
+              repeating-linear-gradient(
+                45deg,
+                #000 0px,
+                #000 15px,
+                #fff 15px,
+                #fff 30px
+              ),
+              repeating-linear-gradient(
+                -45deg,
+                #000 0px,
+                #000 15px,
+                #fff 15px,
+                #fff 30px
+              )
+            `,
+            backgroundSize: "30px 30px",
+            backgroundPosition: "0 0, 15px 15px",
+          }}
+        />
+      </div>
+
+      {/* Atmospheric glow */}
+      <motion.div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: "radial-gradient(circle at center, rgba(239, 68, 68, 0.15) 0%, transparent 70%)",
+        }}
+        animate={{
+          opacity: [0.3, 0.5, 0.3],
+        }}
+        transition={{
+          duration: 3,
+          repeat: Infinity,
+        }}
+      />
+    </div>
+  )
+}
+
+// F1 Car Component (Extracted from f1car/page.tsx)
+function F1Car() {
+  return (
+    <div className="relative w-[667px] h-[330px] scale-75 md:scale-100">
+      {/* Nose */}
+      <div className="absolute w-[400px] h-[25px] rounded-r-[50px] top-[156px] left-[190px] z-[2] bg-[#e74c3c]" />
+      <div className="absolute w-0 h-0 border-b-[21px] border-b-[#e74c3c] border-l-0 border-l-transparent border-r-[200px] border-r-transparent top-[137px] left-[340px] z-[3]" />
+      <div className="absolute w-0 h-0 border-t-[21px] border-t-[#e74c3c] border-l-0 border-l-transparent border-r-[200px] border-r-transparent top-[179px] left-[340px] z-[3]" />
+
+      {/* Front Wing */}
+      <div className="absolute w-[22px] h-[166px] top-[86px] left-[539px] z-[1] bg-[#e74c3c]" />
+      <div className="absolute w-0 h-0 border-r-[30px] border-r-[#e74c3c] border-t-0 border-t-transparent border-b-[70px] border-b-transparent top-[86px] left-[515px] z-[1]" />
+      <div className="absolute w-[49px] h-[20px] bg-[#e74c3c] top-[86px] left-[512px]" />
+      <div className="absolute w-[14px] h-[6px] bg-[#e74c3c] top-[124px] left-[554px] z-[1]" />
+      <div className="absolute w-[14px] h-[25px] bg-[#e74c3c] top-[92px] left-[554px] z-[1]" />
+
+      {/* Wheels - Top */}
+      <div className="absolute w-[60px] h-[35px] bg-[#222] top-[83px] left-[437px] rounded-lg z-[2]" />
+      <div className="absolute w-[60px] h-[35px] bg-[#222] top-[83px] left-[120px] rounded-lg z-[2]" />
+
+      {/* Spokes - Front Top */}
+      <div className="absolute w-[8px] h-[60px] bg-[#777] z-0 top-[96px] left-[465px] rotate-[-9deg]" />
+      <div className="absolute w-[8px] h-[60px] bg-[#777] z-0 top-[105px] left-[475px] rotate-[-25deg]" />
+      <div className="absolute w-[5px] h-[60px] bg-[#777] z-0 top-[105px] left-[457px] rotate-[23deg]" />
+      <div className="absolute w-[8px] h-[60px] bg-[#777] z-0 top-[105px] left-[445px] rotate-[36deg]" />
+
+      {/* Body Curves - Top */}
+      <div className="absolute w-[85px] h-[32px] bg-[#e74c3c] rounded-[100px/50px] top-[104px] left-[289px]" />
+      <div className="absolute w-0 h-0 border-l-0 border-l-transparent border-r-[18px] border-r-transparent border-b-[50px] border-b-[#e74c3c] top-[113px] left-[372px]" />
+      <div className="absolute w-[100px] h-[30px] bg-[#e74c3c] top-[116px] left-[207px] rotate-[-12deg] z-[2]" />
+      <div className="absolute w-[45px] h-[30px] bg-[#e74c3c] top-[137px] left-[174px] rotate-[-36deg] z-[2]" />
+
+      {/* Bottom Front Wing */}
+      <div className="absolute w-0 h-0 border-r-[30px] border-r-[#e74c3c] border-b-0 border-b-transparent border-t-[70px] border-t-transparent top-[182px] left-[515px] z-[1]" />
+      <div className="absolute w-[49px] h-[20px] bg-[#e74c3c] top-[232px] left-[512px]" />
+      <div className="absolute w-[14px] h-[25px] bg-[#e74c3c] top-[220px] left-[554px] z-[1]" />
+      <div className="absolute w-[14px] h-[6px] bg-[#e74c3c] top-[207px] left-[554px] z-[1]" />
+
+      {/* Wheels - Bottom */}
+      <div className="absolute w-[60px] h-[35px] bg-[#222] top-[219px] left-[437px] rounded-lg z-[2]" />
+      <div className="absolute w-[60px] h-[35px] bg-[#222] top-[219px] left-[120px] rounded-lg z-[2]" />
+
+      {/* Spokes - Front Bottom */}
+      <div className="absolute w-[8px] h-[60px] bg-[#777] z-0 top-[172px] left-[465px] rotate-[9deg]" />
+      <div className="absolute w-[8px] h-[60px] bg-[#777] z-0 top-[172px] left-[475px] rotate-[25deg]" />
+      <div className="absolute w-[5px] h-[60px] bg-[#777] z-0 top-[172px] left-[457px] rotate-[-23deg]" />
+      <div className="absolute w-[8px] h-[60px] bg-[#777] z-0 top-[172px] left-[445px] rotate-[-36deg]" />
+
+      {/* Rear Spoke */}
+      <div className="absolute w-[18px] h-[160px] bg-[#777] z-0 top-[92px] left-[141px]" />
+
+      {/* Rear Body */}
+      <div className="absolute w-[16px] h-[96px] bg-[#e74c3c] top-[120px] left-[147px] z-[2]" />
+      <div className="absolute w-[53px] h-[84px] border-t-[6px] border-t-[#e74c3c] border-b-[6px] border-b-[#e74c3c] bg-[#ecf0f1] top-[120px] left-[103px] z-[1]" />
+
+      {/* Bottom Body Curves */}
+      <div className="absolute w-[85px] h-[32px] bg-[#e74c3c] rounded-[100px/50px] top-[201px] left-[289px]" />
+      <div className="absolute w-0 h-0 border-l-0 border-l-transparent border-r-[18px] border-r-transparent border-t-[50px] border-t-[#e74c3c] top-[174px] left-[372px]" />
+      <div className="absolute w-[100px] h-[30px] bg-[#e74c3c] top-[191px] left-[207px] rotate-[12deg] z-[2]" />
+      <div className="absolute w-[45px] h-[30px] bg-[#e74c3c] top-[171px] left-[174px] rotate-[36deg] z-[2]" />
+
+      {/* Body Hood */}
+      <div className="absolute w-[134px] h-[93px] bg-[#e74c3c] top-[123px] left-[240px] z-[2]" />
+
+      {/* Back Body Curve */}
+      <div className="absolute w-[85px] h-[60px] bg-[#e74c3c] rounded-[100px/50px] top-[139px] left-[168px] z-[1]" />
+
+      {/* Back Body Black Parts */}
+      <div className="absolute w-[85px] h-[94px] bg-[#222] top-[122px] left-[148px] z-0" />
+      <div className="absolute w-0 h-0 border-l-[20px] border-l-transparent border-r-0 border-r-transparent border-b-[12px] border-b-[#222] z-0 top-[111px] left-[172px]" />
+      <div className="absolute w-0 h-0 border-l-[20px] border-l-transparent border-r-0 border-r-transparent border-t-[12px] border-t-[#222] z-0 top-[214px] left-[172px]" />
+      <div className="absolute w-[97px] h-[115px] bg-[#222] top-[111px] left-[192px] z-0" />
+
+      {/* Mirrors */}
+      <div className="absolute bg-[#e74c3c] w-[13px] h-[23px] top-[191px] left-[385px] z-[5] rounded-r-[90px]" />
+      <div className="absolute bg-[#e74c3c] w-[13px] h-[23px] top-[122px] left-[385px] z-[5] rounded-r-[90px]" />
+
+      {/* Driver Area */}
+      <div className="absolute w-[68px] h-[29px] bg-[#222] top-[155px] left-[331px] z-[5] rounded-[5px]" />
+      <div className="absolute w-[5px] h-[25px] bg-[#95a5a6] top-[157px] left-[391px] z-[5] rounded-[5px]" />
+      <div className="absolute bg-[#3498db] w-[27px] h-[25px] top-[157px] left-[332px] z-[6] rounded-[20px_50px_50px_20px]" />
+
+      {/* Body Spines */}
+      <div className="absolute bg-[#c0392b] w-[80px] h-[5px] top-[197px] left-[300px] z-[4] opacity-20" />
+      <div className="absolute bg-[#c0392b] w-[80px] h-[5px] top-[135px] left-[300px] z-[4] opacity-20" />
+      <div className="absolute bg-[#c0392b] w-[115px] h-[5px] top-[187px] left-[186px] z-[4] rotate-[10deg] opacity-20" />
+      <div className="absolute bg-[#c0392b] w-[115px] h-[5px] top-[145px] left-[186px] z-[4] rotate-[-10deg] opacity-20" />
+      <div className="absolute w-[80px] h-[30px] top-[153px] left-[180px] z-[4] rounded-l-[50px] border-l-[6px] border-l-[#c0392b] opacity-20" />
     </div>
   )
 }
