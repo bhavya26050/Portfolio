@@ -1421,7 +1421,7 @@ export default function HomePage() {
   const [isDownloading, setIsDownloading] = useState(false)
   const [downloadProgress, setDownloadProgress] = useState(0)
   const [hoveredTechIndex, setHoveredTechIndex] = useState<number | null>(null)
-
+  
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, ultraSmoothSpring)
 
@@ -1487,26 +1487,61 @@ export default function HomePage() {
   }
 
   const techStack = [
-    { icon: Code2, name: "Next.js" },
-    { icon: Database, name: "MongoDB" },
-    { icon: Globe, name: "React" },
-    { icon: Terminal, name: "Node.js" },
-    { icon: Cpu, name: "TypeScript" },
-    { icon: Brain, name: "Python" },
-    { icon: Layers, name: "TensorFlow" },
-    { icon: Database, name: "PostgreSQL" },
-    { icon: Box, name: "Docker" },
-    { icon: Code2, name: "Git" },
-    { icon: Rocket, name: "FastAPI" },
-    { icon: Sparkles, name: "Tailwind" },
+    { icon: Code2, name: "Next.js", color: "from-gray-700 to-black", glow: "rgba(0, 0, 0, 0.6)" },
+    { icon: Database, name: "MongoDB", color: "from-green-500 to-emerald-600", glow: "rgba(34, 197, 94, 0.6)" },
+    { icon: Globe, name: "React", color: "from-cyan-400 to-blue-500", glow: "rgba(6, 182, 212, 0.6)" },
+    { icon: Terminal, name: "Node.js", color: "from-green-600 to-green-700", glow: "rgba(22, 163, 74, 0.6)" },
+    { icon: Cpu, name: "TypeScript", color: "from-blue-500 to-blue-600", glow: "rgba(59, 130, 246, 0.6)" },
+    { icon: Brain, name: "Python", color: "from-blue-400 to-yellow-400", glow: "rgba(59, 130, 246, 0.6)" },
+    { icon: Layers, name: "TensorFlow", color: "from-orange-500 to-red-500", glow: "rgba(249, 115, 22, 0.6)" },
+    { icon: Database, name: "PostgreSQL", color: "from-blue-600 to-indigo-700", glow: "rgba(37, 99, 235, 0.6)" },
+    { icon: Box, name: "Docker", color: "from-blue-400 to-cyan-500", glow: "rgba(14, 165, 233, 0.6)" },
+    { icon: Code2, name: "Git", color: "from-orange-500 to-red-600", glow: "rgba(249, 115, 22, 0.6)" },
+    { icon: Rocket, name: "FastAPI", color: "from-teal-500 to-green-600", glow: "rgba(20, 184, 166, 0.6)" },
+    { icon: Sparkles, name: "Tailwind", color: "from-cyan-400 to-teal-500", glow: "rgba(6, 182, 212, 0.6)" },
   ]
 
-  if (!mounted) return null 
+  const achievements = [
+    {
+      title: "Hackathon Victory",
+      description: "2nd Place Winner - AI Resume Suite",
+      prize: "₹1,10,000",
+      date: "2025",
+      icon: <Star className="w-6 h-6" />,
+      color: "from-cyan-400 to-blue-600",
+    },
+    {
+      title: "Research Publication",
+      description: "ICNGT-2025 Conference Paper Accepted",
+      prize: "International Recognition",
+      date: "2025",
+      icon: <Award className="w-6 h-6" />,
+      color: "from-purple-500 to-pink-600",
+    },
+    {
+      title: "Industry Impact",
+      description: "500+ Users Across AI Projects",
+      prize: "Real-world Adoption",
+      date: "2024-2025",
+      icon: <Users className="w-6 h-6" />,
+      color: "from-emerald-400 to-cyan-600",
+    },
+    {
+      title: "Technical Excellence",
+      description: "95% ML Model Accuracy Achievement",
+      prize: "Performance Milestone",
+      date: "2024",
+      icon: <Target className="w-6 h-6" />,
+      color: "from-blue-500 to-purple-600",
+    },
+  ]
+
+  if (!mounted) return null
 
   return (
     <div className={`min-h-screen transition-colors duration-500 ${darkMode ? "dark bg-black text-white" : "bg-white text-gray-900"}`}>
       <Toaster />
-
+      
       {/* Progress bar */}
       <motion.div
         className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 origin-left z-50"
@@ -1673,6 +1708,65 @@ export default function HomePage() {
         <ParallaxText baseVelocity={-5}>INNOVATION • CREATIVITY • EXCELLENCE</ParallaxText>
       </div>
 
+      {/* Achievements Section with Bento Grid */}
+      <section className="py-32 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-20"
+          >
+            <h2 className="text-5xl md:text-6xl font-black mb-6 bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+              Achievements & Milestones
+            </h2>
+            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+              Celebrating key accomplishments and recognitions in my journey
+            </p>
+          </motion.div>
+
+          <BentoGrid className="max-w-6xl  mx-auto">
+            {achievements.map((achievement, index) => (
+              <BentoCard
+                key={index}
+                colSpan={index < 2 ? 2 : 2}
+                rowSpan={1}
+              >
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="h-full flex flex-col"
+                >
+                  <div className={`inline-flex p-4 rounded-2xl bg-gradient-to-br ${achievement.color} bg-opacity-20 mb-4 w-fit`}>
+                    {achievement.icon}
+                  </div>
+                  <h3 className="text-2xl font-bold text-white mb-3">
+                    {achievement.title}
+                  </h3>
+                  <p className="text-gray-300 mb-4 flex-grow leading-relaxed">
+                    {achievement.description}
+                  </p>
+                  <div className="flex items-center justify-between mt-auto">
+                    <Badge className={`bg-gradient-to-r ${achievement.color} text-white border-0 px-3 py-1`}>
+                      {achievement.prize}
+                    </Badge>
+                    <span className="text-cyan-400 font-semibold text-sm">{achievement.date}</span>
+                  </div>
+                </motion.div>
+              </BentoCard>
+            ))}
+          </BentoGrid>
+        </div>
+      </section>
+
+      {/* Parallax Divider */}
+      <div className="relative h-32 overflow-hidden">
+        <ParallaxText baseVelocity={3}>EXPLORE • INNOVATE • TRANSFORM</ParallaxText>
+      </div>
+
       {/* Enhanced Tech Stack Section */}
       <section className="py-40 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1693,7 +1787,7 @@ export default function HomePage() {
 
           <div className="relative" style={{ minHeight: "600px" }}>
             <SpaceConnectionLines techStack={techStack} hoveredIndex={hoveredTechIndex} />
-
+            
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16 relative z-10">
               {techStack.map((tech, index) => (
                 <FloatingTechSphere
@@ -1712,11 +1806,16 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Learning Progress Graph - Moved here */}
+      <LearningProgressGraph />
+
+      {/* Parallax Divider */}
+      <div className="relative h-32 overflow-hidden">
+        <ParallaxText baseVelocity={-4}>SKILLS • GROWTH • MASTERY</ParallaxText>
+      </div>
+
       {/* Coding Stats */}
       <CodingStats />
-
-      {/* Learning Progress Graph */}
-      <LearningProgressGraph />
 
       {/* Parallax Divider */}
       <div className="relative h-32 overflow-hidden">
